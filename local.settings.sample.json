@@ -1,0 +1,14 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "SASCONNECTIONSTRING": "",
+    "SENDGRIDKEY2": "",
+    "Roles": "[]",
+    "Client_Example_FK": "keys beginning Client_ are served to the client by /api/Keys"
+  },
+  "Host": {
+    "CORS": "*"
+  }
+}

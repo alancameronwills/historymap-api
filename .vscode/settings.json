@@ -1,0 +1,8 @@
+{
+  "azureFunctions.deploySubpath": ".",
+  "azureFunctions.projectLanguage": "JavaScript",
+  "azureFunctions.projectLanguageModel": 4,
+  "azureFunctions.projectRuntime": "~4",
+  "azureFunctions.postDeployTask": "npm install",
+  "debug.internalConsoleOptions": "neverOpen"
+}
