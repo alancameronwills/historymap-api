@@ -52,23 +52,13 @@ app.http("redirect", {
     handler: async (request) => toHome(request)
 });
 
+// The site root. Routes must not overlap: the Functions host doesn't prefer literal routes
+// over catch-alls, so a catch-all here would shadow GET /api/*.
 app.http("home", {
-    route: "{*home}",
+    route: "/",
     methods: GET_HEAD,
     authLevel: "anonymous",
-    handler: async (request) => {
-        const raw = request.params.home || "";
-        // The client builds some URLs with a doubled slash (".../api//place"). The old runtime
-        // tolerated that; routing here doesn't, so send such requests to the tidy URL.
-        if (raw.includes("//")) {
-            const u = new URL(request.url);
-            u.pathname = u.pathname.replace(/\/{2,}/g, "/");
-            return { status: 308, headers: { location: u.pathname + u.search } };
-        }
-        const p = raw.replace(/^\/+|\/+$/g, "");
-        if (p === "" || p === "h") return toHome(request);
-        return { status: 404 };
-    }
+    handler: async (request) => toHome(request)
 });
 
 // Fixed files served from the code container's history/ folder.
