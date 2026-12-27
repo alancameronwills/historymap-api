@@ -32,9 +32,10 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - uses: Azure/functions-action@v1
-        with:
-          app-name: ${{ env.AZURE_FUNCTIONAPP_NAME }}
-          package: .
-          sku: flexconsumption
-          remote-build: false
+      # Zip deploy with the Azure CLI rather than Azure/functions-action, whose resource lookup
+      # failed to find the newly created app.
+      - run: zip -qr "$RUNNER_TEMP/app.zip" . -x ".git/*" ".github/*"
+
+      - run: >
+          az functionapp deployment source config-zip
+          -g Village -n "$AZURE_FUNCTIONAPP_NAME" --src "$RUNNER_TEMP/app.zip"
