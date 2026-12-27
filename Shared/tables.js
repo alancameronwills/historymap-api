@@ -1,9 +1,10 @@
 // Azure Table Storage helpers shared by the functions.
 //
-// The old (v1) table bindings handed back entities as plain objects with
-// PartitionKey, RowKey and Timestamp properties, and the browser client depends on
-// that shape. @azure/data-tables uses partitionKey / rowKey / timestamp instead,
-// so everything that leaves the server goes through toLegacy().
+// The old (v1) table bindings handed back entities as plain objects with PartitionKey and
+// RowKey properties (and no Timestamp), and the browser client depends on that shape.
+// @azure/data-tables uses partitionKey / rowKey / timestamp instead, so everything that
+// leaves the server goes through toLegacy(). It also adds Timestamp, which the old output
+// lacked; the client ignores it, and `bunnies` uses it as the default for Updated.
 const { TableClient } = require("@azure/data-tables");
 
 const clients = {};

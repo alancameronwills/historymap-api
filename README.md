@@ -61,4 +61,12 @@ Other apps:
 
 ## Deployment
 
-Needs these app settings: `FUNCTIONS_EXTENSION_VERSION=~4`, `FUNCTIONS_WORKER_RUNTIME=node`, `WEBSITE_NODE_DEFAULT_VERSION=~22` (Windows; or the Node version on Linux), `AzureWebJobsStorage`. Remove `AzureWebJobsDashboard`, which is obsolete. Dependencies must be installed on deployment (`npm install`): `sharp` has native binaries, so install them on the same OS as the app rather than copying a local `node_modules`.
+Hosted on an Azure **Flex Consumption** app, `historymap-api` (resource group `Village`, UK West, Node 24), which shares the `moylgrovehistory` storage account with the older `moylgrove-history` app.
+
+* Pushing to `master` runs `.github/workflows/deploy.yml`: `npm ci --omit=dev` on Linux (so `sharp` gets Linux binaries), then deploys. Azure login is by OpenID Connect - the repo secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID` are identifiers, not passwords.
+* The runtime is set on the app itself; Flex does not allow `FUNCTIONS_WORKER_RUNTIME` or `WEBSITE_NODE_DEFAULT_VERSION` as app settings.
+* App settings: `AzureWebJobsStorage`, `SASCONNECTIONSTRING`, `SENDGRIDKEY2`, `Roles`, `Client_*` (served to the client by `/api/Keys`), and the `*_PROVIDER_AUTHENTICATION_SECRET` settings used by App Service sign-in (Google, Facebook, Microsoft).
+* The function keys the client sends as `?code=` are the same values as on the old app.
+* **Routes must not overlap.** The host picks between overlapping routes arbitrarily, so don't add catch-alls without a literal prefix.
+* `Backup`, `BackupCleanup` and `PicFix` are disabled by `AzureWebJobs.<name>.Disabled=true` while the old app is live, so the two apps don't both back up or resize. At cut-over: enable them there and disable them on the old app. `PicFix` also needs an Event Grid subscription on the storage account (BlobCreated, subject prefix `/blobServices/default/containers/history-img/`), because Flex Consumption supports only Event Grid blob triggers.
+* Sign-in needs this host's callback URLs registered with each provider: `https://<host>/.auth/login/google/callback`, `.../aad/callback`, `.../facebook/callback`.
