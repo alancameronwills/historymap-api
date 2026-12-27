@@ -61,7 +61,7 @@ Other apps:
 
 ## Deployment
 
-Hosted on an Azure **Flex Consumption** app, `historymap-api` (resource group `Village`, UK West, Node 24), which shares the `moylgrovehistory` storage account with the older `moylgrove-history` app.
+Hosted on an Azure **Flex Consumption** app, `historymap` (resource group `Village`, UK West, Node 24), which shares the `moylgrovehistory` storage account with the older `moylgrove-history` app.
 
 * Pushing to `master` runs `.github/workflows/deploy.yml`: `npm ci --omit=dev` on Linux (so `sharp` gets Linux binaries), then deploys. Azure login is by OpenID Connect - the repo secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID` are identifiers, not passwords.
 * The runtime is set on the app itself; Flex does not allow `FUNCTIONS_WORKER_RUNTIME` or `WEBSITE_NODE_DEFAULT_VERSION` as app settings.

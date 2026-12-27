@@ -20,7 +20,7 @@ There is no build, lint or test step. To run locally you need Node 22, Azure Fun
 
 ## Hosting and deployment
 
-Runs on an Azure **Flex Consumption** app, `historymap-api` (resource group `Village`, UK West), sharing the `moylgrovehistory` storage account (tables and public blob containers) with the older `moylgrove-history` app. Pushing to `master` deploys via `.github/workflows/deploy.yml`, which logs in to Azure by OIDC (repo secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`; no password) and runs `npm ci --omit=dev` on Linux so `sharp` gets Linux binaries. Flex does not allow `FUNCTIONS_WORKER_RUNTIME` or `WEBSITE_NODE_DEFAULT_VERSION` app settings; the runtime is set on the app (`functionAppConfig`). Function keys were copied from the old app so existing `?code=` values keep working.
+Runs on an Azure **Flex Consumption** app, `historymap` (resource group `Village`, UK West), sharing the `moylgrovehistory` storage account (tables and public blob containers) with the older `moylgrove-history` app. Pushing to `master` deploys via `.github/workflows/deploy.yml`, which logs in to Azure by OIDC (repo secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`; no password) and runs `npm ci --omit=dev` on Linux so `sharp` gets Linux binaries. Flex does not allow `FUNCTIONS_WORKER_RUNTIME` or `WEBSITE_NODE_DEFAULT_VERSION` app settings; the runtime is set on the app (`functionAppConfig`). Function keys were copied from the old app so existing `?code=` values keep working.
 
 ## Config and secrets
 
